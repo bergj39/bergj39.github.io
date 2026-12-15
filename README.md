@@ -385,5 +385,7 @@ Als ik terugkijk op Sprint 3, heb ik een stap gezet van alleen de interactie met
 - Ethisch en kritisch ontwerpen
 - Onderzoeksresultaten verwerken in een adviesrapport
 
-
+# Sprint 4
+## Waar heb ik deze sprint aan gewerkt
+Deze sprint ben ik bezig geweest met 4 dingen; het verder afmaken van de dashboard, een test uitvoeren, posters maken voor FLOOR en als laatste verder werken aan het advies rapport.
 
