@@ -66,3 +66,5 @@ Als ik terugkijk op mijn eerste sprint, zie ik het vooral als een start waarin i
 
 Voor Sprint 2 wil ik vooral de stap maken van denken naar doen. Ik wil meer gaan bouwen, mijn ideeën beter communiceren en eerder feedback vragen. Op die manier wil ik niet alleen bijdragen aan het eindproduct, maar ook mezelf verder ontwikkelen tijdens het project.
 
+[← Home](README.md) | [Sprint 1](sprint-1.md) | [Sprint 2](sprint-2.md) | [Sprint 3](sprint-3.md) | [Sprint 4](sprint-4.md)
+
