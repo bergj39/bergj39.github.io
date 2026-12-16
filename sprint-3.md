@@ -200,3 +200,4 @@ Als ik terugkijk op Sprint 3, heb ik een stap gezet van alleen de interactie met
 - Ethisch en kritisch ontwerpen
 - Onderzoeksresultaten verwerken in een adviesrapport
 
+[← Home](README.md) | [Sprint 1](sprint-1.md) | [Sprint 2](sprint-2.md) | [Sprint 3](sprint-3.md) | [Sprint 4](sprint-4.md)
