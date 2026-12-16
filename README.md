@@ -385,7 +385,119 @@ Als ik terugkijk op Sprint 3, heb ik een stap gezet van alleen de interactie met
 - Ethisch en kritisch ontwerpen
 - Onderzoeksresultaten verwerken in een adviesrapport
 
+
 # Sprint 4
+
 ## Waar heb ik deze sprint aan gewerkt
-Deze sprint ben ik bezig geweest met 4 dingen; het verder afmaken van de dashboard, een test uitvoeren, posters maken voor FLOOR en als laatste verder werken aan het advies rapport.
+
+Deze sprint ben ik bezig geweest met vier dingen: het verder afmaken van het dashboard, een test uitvoeren, posters maken voor FLOOR en als laatste verder werken aan het adviesrapport.
+
+## Het dashboard verder afmaken
+
+Deze sprint heb ik het dashboard verder uitgebreid met een persoonlijkheidskeuze voor het kind. Ouders kunnen via het dashboard een persoonlijkheidsstijl kiezen die Teddy vervolgens gebruikt om zijn manier van communiceren aan te passen.
+
+Hiervoor heb ik een aparte pagina gemaakt: `Personality.html`. Deze pagina bevat vier verschillende persoonlijkheidsstijlen op basis van het DISC-model:
+
+- **D – Dominance:** direct, zelfstandig en besluitvaardig.
+- **I – Influence:** sociaal, enthousiast en expressief.
+- **S – Steadiness:** rustig, geduldig en ondersteunend.
+- **C – Conscientiousness:** zorgvuldig, analytisch en gestructureerd.
+
+De bedoeling hiervan is dat Teddy zijn communicatie kan aanpassen aan de gekozen stijl. Het gaat hierbij om de manier waarop Teddy communiceert en niet om het vaststellen van de persoonlijkheid van het kind. Dit wordt ook op de pagina aangegeven.
+
+### Personality-keuze
+
+Ik heb de vier persoonlijkheidsstijlen als losse kaarten gemaakt. Wanneer een ouder op een kaart klikt, wordt deze geselecteerd. Vervolgens kan de keuze worden opgeslagen met de knop onderaan de pagina.
+
+Een belangrijk onderdeel hiervan is dat de keuze wordt opgeslagen in `localStorage`. Hierdoor blijft de geselecteerde persoonlijkheidsstijl bewaard wanneer de pagina opnieuw wordt geopend.
+
+```javascript
+// Load previously saved personality
+function loadPersonality() {
+    selectedPersonality = localStorage.getItem("childPersonality");
+    updateSelection();
+}
+
+// Save selection
+saveButton.addEventListener("click", () => {
+    if (!selectedPersonality) return;
+
+    localStorage.setItem(
+        "childPersonality",
+        selectedPersonality
+    );
+
+    status.textContent = "Personality successfully saved.";
+});
+```
+
+Hieronder staat een afbeelding van het Personality-scherm dat ik heb gemaakt.
+
+<p align="center">
+  <img src="images/DashboardPer.png" width="450">
+</p>
+
+### Flask-server
+
+Om het dashboard en de Personality-pagina samen te kunnen gebruiken, heb ik ook een kleine Flask-server gemaakt met Python. Deze server zorgt ervoor dat beide HTML-bestanden via dezelfde lokale server geopend kunnen worden.
+
+De hoofdpagina opent `Dashboard.html`. Daarnaast heb ik een aparte route toegevoegd voor `Personality.html`.
+
+```python
+@app.get("/")
+def dashboard():
+    return send_from_directory(DASHBOARD_DIRECTORY, "Dashboard.html")
+
+
+@app.get("/Personality.html")
+@app.get("/personality")
+def personality():
+    return send_from_directory(DASHBOARD_DIRECTORY, "Personality.html")
+```
+
+De server start lokaal op poort 5000. Hierdoor kan ik het dashboard en de persoonlijkheidskeuze samen testen.
+
+```python
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000, debug=False)
+```
+
+## Test uitvoeren
+
+Deze sprint heb ik ook een test uitgevoerd met het prototype. Hierbij wilde ik kijken naar de werking en begrijpelijkheid van het prototype en hoe de verschillende onderdelen overkomen op gebruikers.
+
+De test was ook een moment om te kijken of de uitbreidingen aan het dashboard goed aansluiten op het oorspronkelijke idee van Teddy. De feedback en observaties kan ik gebruiken om te bepalen welke onderdelen nog aangepast moeten worden.
+
+## Posters voor FLOOR
+
+Naast het programmeren heb ik deze sprint drie verschillende posters gemaakt voor FLOOR. Ik heb hierbij gekozen voor drie verschillende invalshoeken om het verhaal van Teddy vanuit meerdere perspectieven te laten zien.
+
+De eerste poster is een advertentie gericht op kinderen. Deze is bedoeld om Teddy aantrekkelijk te maken voor de doelgroep en laat zien hoe de knuffel wordt gepresenteerd als een leuke AI-vriend.
+
+<img src="images/ChildPos.png" width="250">
+
+De tweede poster is gericht op ouders. Deze advertentie laat Teddy zien vanuit het perspectief van ouders en speelt in op het idee dat de knuffel hun kind kan helpen wanneer zij zelf even geen tijd hebben.
+
+<img src="images/ParentPos.png" width="250">
+
+De laatste poster is een dystopische film- of documentaireposter. Hierbij heb ik juist de negatieve gevolgen van Teddy uitvergroot. Het uitgangspunt is dat Teddy uiteindelijk een hele generatie kinderen heeft beïnvloed en mogelijk schade heeft toegebracht. Deze poster laat de Dark Tech-kant van het project zien en maakt duidelijk wat er kan gebeuren wanneer AI te veel invloed krijgt op de ontwikkeling van kinderen.
+
+<img src="images/MoviePos.png" width="250">
+
+## Adviesrapport
+
+Als laatste ben ik verdergegaan met het adviesrapport. Hierbij heb ik de eerdere ethische analyses en de uitkomsten van het prototype verder verwerkt in adviezen voor developers en designers.
+
+De focus ligt hierbij op de risico's die ontstaan wanneer een AI-companion te veel invloed krijgt op jonge kinderen. Ook kijk ik naar de verantwoordelijkheid van de ontwerpers bij het ontwikkelen van dit soort technologie.
+
+Ik wil vooral duidelijk maken dat Teddy een hulpmiddel moet blijven en niet de rol van een ouder of andere menselijke relaties moet overnemen. Daarnaast blijven privacy, autonomie en transparantie belangrijke onderdelen van mijn aanbevelingen.
+
+## Reflectie
+
+Tijdens deze sprint heb ik het bestaande prototype verder uitgebreid. Vooral het toevoegen van de persoonlijkheidskeuze was een nieuwe stap, omdat het dashboard hierdoor niet alleen informatie toont, maar ook invloed kan hebben op de manier waarop Teddy met een kind communiceert.
+
+Daarnaast heb ik met de drie posters geprobeerd om de verschillende kanten van het project visueel te maken. Vooral de dystopische poster sluit aan bij het oorspronkelijke Dark Tech-idee: laten zien wat de mogelijke gevolgen kunnen zijn wanneer technologie op een verkeerde manier wordt ingezet.
+
+De combinatie van programmeren, testen, visueel ontwerpen en het verder uitwerken van het adviesrapport heeft ervoor gezorgd dat het project deze sprint op meerdere onderdelen verder is ontwikkeld.
+
 
