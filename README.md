@@ -779,12 +779,6 @@ Dit heeft mij geholpen om de technische ontwikkeling beter te koppelen aan de et
 
 ## Wat zou ik bij een volgende iteratie anders doen?
 
-Bij een volgende iteratie zou ik de communicatie tussen de personality-keuze, Python en Teddy verder ontwikkelen. Ik wil ervoor zorgen dat de gekozen personality daadwerkelijk wordt doorgestuurd naar de juiste promptset en dat Teddy deze prompts ook correct gebruikt.
-
-Daarnaast zou ik uitgebreider testen of de verschillende promptsets daadwerkelijk verschillend gedrag van Teddy opleveren. Het is belangrijk om te controleren of de AI niet alleen een andere tekst gebruikt, maar ook daadwerkelijk de bedoelde gedragsrichting probeert te stimuleren.
-
-Ook zou ik onderzoeken hoe ouders beter inzicht kunnen krijgen in de prompts die Teddy gebruikt. Een ouder moet kunnen begrijpen welke invloed de gekozen personality heeft op de reacties van de knuffel.
-
 Tot slot zou ik meer aandacht besteden aan het testen met gebruikers. Vooral de vraag of ouders begrijpen dat ze met deze functie invloed kunnen uitoefenen op de ontwikkeling van hun kind, vind ik interessant.
 
 
