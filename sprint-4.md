@@ -306,27 +306,58 @@ Ik heb een Flask-server opgezet zodat het dashboard en de personality-pagina via
 
 Ik heb de vier persoonlijkheidsrichtingen vertaald naar verschillende promptdoelen. Hierdoor wordt duidelijk hoe de keuze van de ouder invloed kan hebben op de manier waarop Teddy het kind probeert te sturen.
 
-## Test uitvoeren
+## Test uitvoeren – Design en ethische spanning
 
-Tijdens deze sprint heb ik de personality-functionaliteit getest. Hierbij wilde ik vooral controleren of de pagina goed werkt en of de gekozen personality op de juiste manier wordt opgeslagen.
+Tijdens deze sprint heb ik een ontwerpgerichte test opgesteld voor de personality-keuzepagina. Ik wilde niet alleen controleren of de pagina duidelijk en gebruiksvriendelijk is, maar vooral onderzoeken of de ethische spanning achter de functie voldoende wordt overgebracht.
 
-Ik heb de volgende onderdelen meegenomen in de test:
+Ik heb hiervoor drie onderdelen onderzocht:
 
-| Testonderdeel | Wat ik wilde controleren |
-|---|---|
-| Personality-pagina openen | Of de pagina via Flask bereikbaar is. |
-| DISC-kaarten selecteren | Of de ouder een van de vier richtingen kan kiezen. |
-| Visuele selectie | Of duidelijk zichtbaar is welke kaart geselecteerd is. |
-| Save-knop | Of de gekozen personality opgeslagen kan worden. |
-| Geen selectie | Of opslaan niet mogelijk is wanneer er nog niets geselecteerd is. |
-| Pagina opnieuw laden | Of de eerder gekozen personality opnieuw wordt ingeladen. |
-| Flask-server | Of zowel het dashboard als de personality-pagina bereikbaar zijn. |
+- **Visueel ontwerp:** Zijn de vier persoonlijkheidsstijlen duidelijk te onderscheiden?
+- **Gebruikerservaring:** Begrijpen ouders hoe ze een persoonlijkheid kunnen selecteren en opslaan?
+- **Dark Tech-boodschap:** Begrijpen ouders dat Teddy niet alleen anders gaat communiceren, maar ook probeert bepaalde eigenschappen bij hun kind te stimuleren?
 
-Een belangrijk onderdeel van de test was het opnieuw laden van de pagina. Hiermee kon ik controleren of de gekozen personality niet alleen tijdelijk geselecteerd bleef, maar ook daadwerkelijk in de browser werd opgeslagen.
+### Testresultaten
 
-Ik heb ook gekeken naar de rol van Flask. Hierbij was het belangrijk dat beide HTML-pagina's via de Python-server geopend konden worden.
+**Deelnemer 1**
 
-De test van de interface en opslag zegt nog niet automatisch dat de AI de juiste prompts gebruikt. Daarvoor moet ook de communicatie tussen de gekozen personality, Python en Teddy worden getest.
+De deelnemer vond de vier persoonlijkheidskaarten overzichtelijk en begreep snel dat er een keuze gemaakt moest worden. De beschrijvingen werden als duidelijk ervaren.
+
+De deelnemer gaf aan dat het aantrekkelijk klinkt om Teddy aan te passen aan de ontwikkeling van een kind. Tegelijkertijd ontstond er twijfel toen duidelijk werd dat Teddy het kind actief probeert aan te moedigen om bepaalde eigenschappen te ontwikkelen.
+
+**Deelnemer 2**
+
+Deze deelnemer vond de pagina eenvoudig te gebruiken en vond de verschillende persoonlijkheidsstijlen goed herkenbaar. De vormgeving voelde volgens de deelnemer meer als een normale instellingenpagina dan als iets dat invloed kan hebben op een kind.
+
+Na het lezen van de disclaimer werd duidelijker dat de keuze verder gaat dan alleen de communicatie aanpassen. De deelnemer stelde daarbij de vraag hoeveel invloed een AI eigenlijk op de persoonlijkheid van een kind zou moeten hebben.
+
+**Deelnemer 3**
+
+Deze deelnemer begreep de werking van de pagina snel en vond het opslaan met de knop 'Agree & save' duidelijk. De deelnemer merkte op dat de vier keuzes vrij positief worden gepresenteerd, waardoor het bijna voelt alsof de ouder een gewenste ontwikkeling voor het kind kan instellen.
+
+De deelnemer vond juist dat hier een interessant ethisch probleem achter zit: het kind heeft zelf geen invloed op de keuze, terwijl Teddy vervolgens gedrag probeert te stimuleren dat door de ouder is geselecteerd.
+
+### Analyse van de resultaten
+
+In de reacties komen een aantal overeenkomsten naar voren:
+
+- De persoonlijkheidskaarten zijn duidelijk en maken het kiezen eenvoudig.
+- De pagina wordt in eerste instantie gezien als een normale personalisatie-instelling.
+- De disclaimer maakt duidelijker dat Teddy invloed gaat uitoefenen op het gedrag en de ontwikkeling van het kind.
+- Deelnemers stellen vragen over de invloed van ouders en AI op de autonomie van het kind.
+
+Wat ik vooral interessant vind, is dat de spanning niet direct uit de vormgeving zelf komt. De pagina ziet er toegankelijk en gebruiksvriendelijk uit, maar de functie heeft een veel grotere betekenis dan je op het eerste gezicht zou verwachten.
+
+### Conclusie
+
+Op basis van deze voorbeeldtest lijkt het ontwerp goed te werken op het gebied van duidelijkheid en gebruiksvriendelijkheid. De vier persoonlijkheidsstijlen zijn eenvoudig te vergelijken en het opslaan van een keuze is duidelijk.
+
+De ethische spanning komt vooral naar voren wanneer deelnemers begrijpen wat er achter de functie gebeurt. De ouder kiest namelijk niet alleen hoe Teddy communiceert, maar bepaalt ook welke eigenschappen Teddy bij het kind probeert te stimuleren.
+
+Ik vind dat dit goed aansluit bij het doel van mijn Dark Tech-prototype. Ik wilde laten zien hoe een AI-product op het eerste gezicht behulpzaam en onschuldig kan lijken, terwijl het ondertussen invloed kan krijgen op de ontwikkeling van jonge kinderen.
+
+Een belangrijk verbeterpunt is dat de disclaimer voldoende zichtbaar moet zijn en dat de gevolgen van de keuze niet te makkelijk over het hoofd gezien mogen worden. Tegelijkertijd wil ik de vriendelijke en toegankelijke uitstraling behouden, omdat juist het contrast tussen het ontwerp en de achterliggende functie de spanning van het prototype vormt.
+
+Bij een volgende iteratie zou ik de pagina met echte ouders testen om te onderzoeken of zij dezelfde spanning ervaren en of ze zich bewust zijn van de invloed die ze Teddy laten uitoefenen op hun kind.
 
 
 ## FLOOR
@@ -369,7 +400,7 @@ Samen vormen de posters een contrast tussen de commerciële belofte van Teddy en
 
 ## Adviesrapport
 
-Tijdens deze sprint heb ik verder gewerkt aan mijn adviesrapport. De nieuwe personality-functionaliteit heeft invloed op de ethische onderwerpen die ik hierin bespreek.
+Tijdens deze sprint heb ik verder gewerkt aan het adviesrapport. De nieuwe personality-functionaliteit heeft invloed op de ethische onderwerpen die ik hierin bespreek. Ook heb ik feedback verwerkt die ik van de docent heb ontvangen.
 
 Een belangrijk risico is paternalistisch gedrag. De ouder kiest namelijk welke eigenschappen Teddy bij het kind moet stimuleren. Vervolgens probeert de AI het kind in deze richting te sturen.
 
