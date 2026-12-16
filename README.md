@@ -386,118 +386,283 @@ Als ik terugkijk op Sprint 3, heb ik een stap gezet van alleen de interactie met
 - Onderzoeksresultaten verwerken in een adviesrapport
 
 
+
 # Sprint 4
 
-## Waar heb ik deze sprint aan gewerkt
+## Waar heb ik deze sprint aan gewerkt?
 
-Deze sprint ben ik bezig geweest met vier dingen: het verder afmaken van het dashboard, een test uitvoeren, posters maken voor FLOOR en als laatste verder werken aan het adviesrapport.
+Tijdens deze sprint heb ik aan verschillende onderdelen van het project gewerkt. Ik heb het dashboard verder afgemaakt, een persoonlijkheidskeuze voor ouders toegevoegd, een Flask-server opgezet, een test uitgevoerd en drie posters gemaakt voor FLOOR. Daarnaast ben ik verdergegaan met het adviesrapport.
+
+Ik heb deze onderdelen gekozen omdat ik het prototype niet alleen technisch verder wilde ontwikkelen, maar ook duidelijker wilde maken wat de invloed van Teddy kan zijn op kinderen en hun ouders.
+
+Vooral de persoonlijkheidskeuze is hierbij belangrijk. Ouders kunnen hiermee aangeven welke persoonlijkheid of eigenschappen zij graag bij hun kind willen stimuleren. Op basis van deze keuze krijgt Teddy specifieke prompts die hem aanmoedigen om het kind in die richting te sturen.
+
+Dit sluit aan bij het doel van het Dark Tech-project. Ik wil laten zien hoe een AI-companion niet alleen een hulpmiddel kan zijn, maar ook invloed kan krijgen op de ontwikkeling en het gedrag van jonge kinderen.
 
 ## Het dashboard verder afmaken
 
-Deze sprint heb ik het dashboard verder uitgebreid met een persoonlijkheidskeuze voor het kind. Ouders kunnen via het dashboard een persoonlijkheidsstijl kiezen die Teddy vervolgens gebruikt om zijn manier van communiceren aan te passen.
+Deze sprint ben ik verdergegaan met het dashboard. Het dashboard is bedoeld voor ouders en geeft informatie weer over de interacties tussen Teddy en het kind. Ik wilde hiermee laten zien hoeveel inzicht een ouder kan krijgen in het gedrag en de emoties van een kind tijdens het gebruik van de AI-knuffel.
 
-Hiervoor heb ik een aparte pagina gemaakt: `Personality.html`. Deze pagina bevat vier verschillende persoonlijkheidsstijlen op basis van het DISC-model:
+Ik heb ervoor gekozen om het dashboard overzichtelijk te houden met verschillende informatiekaarten. Wanneer er te veel informatie tegelijkertijd wordt weergegeven, kan het voor ouders onduidelijk worden wat belangrijk is. Door de informatie te verdelen over afzonderlijke onderdelen, kunnen ouders sneller zien welke gegevens beschikbaar zijn.
 
-- **D – Dominance:** direct, zelfstandig en besluitvaardig.
-- **I – Influence:** sociaal, enthousiast en expressief.
-- **S – Steadiness:** rustig, geduldig en ondersteunend.
-- **C – Conscientiousness:** zorgvuldig, analytisch en gestructureerd.
-
-De bedoeling hiervan is dat Teddy zijn communicatie kan aanpassen aan de gekozen stijl. Het gaat hierbij om de manier waarop Teddy communiceert en niet om het vaststellen van de persoonlijkheid van het kind. Dit wordt ook op de pagina aangegeven.
+Een ander belangrijk punt is dat het dashboard niet alleen informatie toont, maar ook laat zien hoeveel inzicht ouders eigenlijk kunnen krijgen in het gedrag van hun kind. Dit past bij het Dark Tech-gedeelte van het prototype. Hoewel het voor ouders handig kan zijn om te zien hoe hun kind zich voelt, kan het ook een vorm van toezicht worden waarbij het kind weinig controle heeft over welke informatie wordt verzameld en bekeken.
 
 ### Personality-keuze
 
-Ik heb de vier persoonlijkheidsstijlen als losse kaarten gemaakt. Wanneer een ouder op een kaart klikt, wordt deze geselecteerd. Vervolgens kan de keuze worden opgeslagen met de knop onderaan de pagina.
+Een belangrijk onderdeel dat ik deze sprint heb toegevoegd, is de mogelijkheid voor ouders om via het dashboard een persoonlijkheid voor hun kind te kiezen.
 
-Een belangrijk onderdeel hiervan is dat de keuze wordt opgeslagen in `localStorage`. Hierdoor blijft de geselecteerde persoonlijkheidsstijl bewaard wanneer de pagina opnieuw wordt geopend.
+Het idee hierachter is dat ouders kunnen aangeven welke eigenschappen en gedragingen zij graag bij hun kind willen stimuleren. Op basis van deze keuze krijgt Teddy verschillende prompts die bepalen hoe hij met het kind communiceert en hoe hij probeert deze eigenschappen aan te moedigen.
 
-```javascript
-// Load previously saved personality
-function loadPersonality() {
-    selectedPersonality = localStorage.getItem("childPersonality");
-    updateSelection();
-}
+Ik heb hiervoor gekozen omdat ik wilde onderzoeken hoeveel invloed een AI-companion kan krijgen op de ontwikkeling van een jong kind. Teddy is hierdoor niet alleen een knuffel die gesprekken voert of reageert op emoties, maar wordt ook een middel waarmee ouders het gedrag van hun kind proberen te beïnvloeden.
 
-// Save selection
-saveButton.addEventListener("click", () => {
-    if (!selectedPersonality) return;
+De ouder kiest een persoonlijkheidsstijl en Teddy probeert deze vervolgens gedurende gesprekken te stimuleren. Dit kan bijvoorbeeld door bepaalde eigenschappen positief te benoemen, het kind aan te moedigen om op een bepaalde manier te reageren of gesprekken in een bepaalde richting te sturen.
 
-    localStorage.setItem(
-        "childPersonality",
-        selectedPersonality
-    );
+Dit is bewust een onderdeel van het Dark Tech-prototype. Ik wil laten zien hoe een functie die voor ouders nuttig en positief kan lijken, ook een risico kan vormen. De ouder bepaalt namelijk welke eigenschappen belangrijk zijn en Teddy krijgt vervolgens de opdracht om deze bij het kind te stimuleren.
 
-    status.textContent = "Personality successfully saved.";
-});
-```
+<img src="images/DashboardPer.png" width="450">
 
-Hieronder staat een afbeelding van het Personality-scherm dat ik heb gemaakt.
+### Waarom DISC?
 
-<p align="center">
-  <img src="images/DashboardPer.png" width="450">
-</p>
+Voor de persoonlijkheidskeuze heb ik het DISC-model als inspiratie gebruikt. Ik heb hiervoor gekozen omdat het model vier verschillende gedragsstijlen onderscheidt. Hierdoor kon ik vier duidelijke persoonlijkheidsrichtingen maken waaruit ouders kunnen kiezen.
 
-### Flask-server
+Ik heb niet gekozen voor een uitgebreide persoonlijkheidstest of een lijst met losse eigenschappen. Een uitgebreide test zou het dashboard ingewikkelder maken en meer tijd kosten. Met DISC kan een ouder relatief eenvoudig een keuze maken uit vier herkenbare stijlen.
 
-Om het dashboard en de Personality-pagina samen te kunnen gebruiken, heb ik ook een kleine Flask-server gemaakt met Python. Deze server zorgt ervoor dat beide HTML-bestanden via dezelfde lokale server geopend kunnen worden.
+De keuze voor DISC past ook bij het doel van het prototype. Ik wil onderzoeken wat er gebeurt wanneer ouders een bepaalde persoonlijkheid voor hun kind kunnen kiezen en een AI-companion vervolgens actief probeert deze persoonlijkheid te stimuleren.
 
-De hoofdpagina opent `Dashboard.html`. Daarnaast heb ik een aparte route toegevoegd voor `Personality.html`.
+De vier stijlen zijn:
+
+**D – Dominance**
+
+Deze stijl draait om zelfstandigheid, directheid en besluitvaardigheid. Wanneer een ouder deze stijl kiest, kan Teddy het kind bijvoorbeeld aanmoedigen om zelf beslissingen te nemen, initiatief te tonen en voor zichzelf op te komen.
+
+**I – Influence**
+
+Deze stijl draait om enthousiasme, sociale interactie en expressiviteit. Teddy kan het kind bijvoorbeeld aanmoedigen om contact te maken met anderen, gevoelens te uiten en enthousiast deel te nemen aan activiteiten.
+
+**S – Steadiness**
+
+Deze stijl draait om geduld, rust en ondersteuning. Teddy kan het kind bijvoorbeeld aanmoedigen om rustig te blijven, rekening te houden met anderen en geduldig met situaties om te gaan.
+
+**C – Conscientiousness**
+
+Deze stijl draait om zorgvuldigheid, structuur en nadenken. Teddy kan het kind bijvoorbeeld aanmoedigen om goed na te denken voordat het iets doet, situaties te analyseren en gestructureerd te werken.
+
+Het is belangrijk om te benoemen dat DISC hier als inspiratie wordt gebruikt en niet als een wetenschappelijke manier om de persoonlijkheid van jonge kinderen vast te stellen. De vier stijlen zijn bedoeld als richtingen voor de eigenschappen die Teddy probeert te stimuleren.
+
+Ik heb bewust voor deze opzet gekozen omdat hiermee zichtbaar wordt hoe een ouder via een relatief eenvoudige instelling invloed kan uitoefenen op de manier waarop een AI met een kind omgaat. De keuze lijkt op het eerste gezicht onschuldig, maar Teddy krijgt hierdoor de opdracht om bepaalde eigenschappen bij het kind te stimuleren.
+
+### Waarom deze vormgeving?
+
+Ik heb gekozen voor vier afzonderlijke kaarten in plaats van een dropdownmenu. Op deze manier kunnen ouders alle vier de persoonlijkheidsstijlen tegelijkertijd bekijken en met elkaar vergelijken. De korte beschrijvingen geven voldoende informatie om een keuze te maken, zonder dat ouders eerst extra informatie hoeven te openen.
+
+Iedere stijl heeft een eigen accentkleur gekregen. Hierdoor zijn de vier keuzes visueel van elkaar te onderscheiden. Wanneer een ouder een kaart selecteert, verandert de achtergrond en krijgt de bovenrand de bijbehorende accentkleur. Ik heb dit toegevoegd zodat direct zichtbaar is welke optie geselecteerd is.
+
+De vormgeving is bewust eenvoudig gehouden. Ik wil dat ouders begrijpen wat ze aanpassen, zonder dat er te veel instellingen of informatie op het scherm staan.
+
+Daarnaast heb ik rekening gehouden met kleinere schermen. Op smallere schermen worden de kaarten over twee kolommen verdeeld. Hierdoor blijft de persoonlijkheidskeuze ook op een tablet of kleinere telefoon bruikbaar.
+
+### Waarom deze disclaimer?
+
+Onder de persoonlijkheidskeuze staat de volgende tekst:
+
+"This selection influences how Teddy communicates. It does not determine or define your child's personality."
+
+Ik heb deze disclaimer toegevoegd omdat ik duidelijk wil maken dat de gekozen stijl niet betekent dat het kind daadwerkelijk die persoonlijkheid heeft. De ouder kiest een richting die Teddy moet stimuleren, maar dat betekent niet dat het kind zich ook op die manier moet gedragen of ontwikkelen.
+
+Tegelijkertijd zit hier juist een belangrijk ethisch vraagstuk. Hoewel de disclaimer aangeeft dat de keuze de persoonlijkheid van het kind niet bepaalt, krijgt Teddy wel prompts waarmee hij probeert bepaalde eigenschappen te stimuleren. De AI kan hierdoor invloed uitoefenen op hoe een kind zichzelf ziet en hoe het zich gedraagt.
+
+Dit sluit aan bij de dark value paternalisme. De ouder bepaalt welke eigenschappen wenselijk zijn en de AI probeert het kind vervolgens in die richting te sturen. Het kind heeft zelf weinig invloed op deze keuze, terwijl het wel degene is die de gevolgen ervaart.
+
+Ik heb de disclaimer daarom toegevoegd om een onderscheid te maken tussen de persoonlijkheid van het kind en de persoonlijkheid die de ouder via Teddy probeert te stimuleren.
+
+### Waarom localStorage?
+
+Wanneer een ouder een persoonlijkheid selecteert, wordt deze keuze opgeslagen met behulp van localStorage. Ik heb hiervoor gekozen omdat de selectie bewaard moet blijven wanneer de ouder de pagina opnieuw opent of ververst.
+
+De opgeslagen waarde krijgt de naam `childPersonality`. Wanneer de pagina opnieuw wordt geopend, controleert de code welke waarde eerder is opgeslagen. Vervolgens wordt de bijbehorende kaart automatisch opnieuw geselecteerd.
+
+Ik heb localStorage gebruikt omdat het voor dit prototype een eenvoudige manier is om gegevens lokaal in de browser te bewaren. Hiervoor is geen aparte database nodig.
+
+Een belangrijk aandachtspunt is dat localStorage geen volledige privacyoplossing is. De gegevens blijven in de browser opgeslagen totdat ze worden verwijderd. In een uiteindelijke versie moet daarom nog worden onderzocht hoe deze gegevens veilig worden verwerkt en hoe ouders controle houden over de opgeslagen informatie.
+
+### Waarom een save-knop?
+
+Ik heb ervoor gekozen om de selectie niet direct op te slaan wanneer een ouder op een kaart klikt. In plaats daarvan moet de ouder eerst een keuze maken en vervolgens op de save-knop drukken.
+
+Hiermee krijgt de ouder zelf controle over het moment waarop de keuze wordt opgeslagen. Ook voorkomt dit dat een selectie direct wordt gewijzigd wanneer iemand per ongeluk op een andere kaart klikt.
+
+De save-knop is standaard uitgeschakeld. Pas wanneer een ouder een persoonlijkheidsstijl selecteert, wordt de knop actief. Na het opslaan verandert de knoptekst naar 'SAVED' en verschijnt er een bevestigingsmelding.
+
+Ik heb deze feedback toegevoegd zodat de ouder weet dat de keuze daadwerkelijk is opgeslagen.
+
+## Flask-server
+
+Om het dashboard en de persoonlijkheidspagina goed met elkaar te laten werken, heb ik deze sprint ook een kleine Flask-server opgezet.
+
+Ik heb Flask gebruikt omdat ik de twee HTML-pagina's via één lokale webserver wilde kunnen openen. Het dashboard en de persoonlijkheidspagina zijn namelijk afzonderlijke HTML-bestanden. Met Flask kan ik bepalen welke pagina wordt weergegeven wanneer een bepaalde URL wordt geopend.
+
+De server bevat twee routes:
+
+- `/` opent het dashboard (`Dashboard.html`).
+- `/Personality.html` en `/personality` openen de persoonlijkheidspagina (`Personality.html`).
+
+### Waarom Flask?
+
+Ik had de HTML-bestanden ook afzonderlijk kunnen openen door erop te dubbelklikken. Ik heb hier niet voor gekozen omdat ik de pagina's als onderdelen van één prototype wilde laten samenwerken.
+
+Wanneer HTML-bestanden rechtstreeks worden geopend, worden ze via het `file://`-protocol geladen. Ik wilde liever een lokale webomgeving gebruiken waarin beide pagina's via HTTP beschikbaar zijn. Hierdoor kan ik de navigatie tussen het dashboard en de persoonlijkheidspagina beter testen en hoef ik niet steeds afzonderlijke bestanden te openen.
+
+Daarnaast heb ik Flask gekozen omdat het een relatief eenvoudige Python-oplossing is. Voor dit prototype heb ik geen uitgebreid backend-framework nodig. Ik gebruik de server alleen om de HTML-pagina's beschikbaar te maken. De Flask-server verwerkt op dit moment dus niet zelf de persoonlijkheidsgegevens en is ook geen database voor het dashboard.
+
+### De Flask-code
 
 ```python
+from pathlib import Path
+from flask import Flask, send_from_directory
+
+DASHBOARD_DIRECTORY = Path(__file__).resolve().parent
+app = Flask(__name__)
+
 @app.get("/")
 def dashboard():
     return send_from_directory(DASHBOARD_DIRECTORY, "Dashboard.html")
-
 
 @app.get("/Personality.html")
 @app.get("/personality")
 def personality():
     return send_from_directory(DASHBOARD_DIRECTORY, "Personality.html")
-```
 
-De server start lokaal op poort 5000. Hierdoor kan ik het dashboard en de persoonlijkheidskeuze samen testen.
-
-```python
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=False)
 ```
 
+Ik heb `send_from_directory` gebruikt om de HTML-bestanden vanuit dezelfde map als het Python-bestand beschikbaar te maken. Hierdoor hoef ik geen volledige bestandspaden in iedere route te schrijven.
+
+De server draait lokaal op poort 5000. Ik heb `127.0.0.1` gebruikt omdat de server alleen op mijn eigen computer beschikbaar hoeft te zijn tijdens het ontwikkelen en testen van het prototype.
+
+Met `debug=False` heb ik de debugmodus uitgeschakeld. Voor deze eenvoudige lokale server is het niet nodig om de debugmodus tijdens het uitvoeren aan te laten staan.
+
+Door deze aanpak kan ik het dashboard en de persoonlijkheidspagina vanuit dezelfde omgeving gebruiken. Dit maakt het prototype overzichtelijker en maakt het eenvoudiger om de verschillende onderdelen met elkaar te verbinden.
+
 ## Test uitvoeren
 
-Deze sprint heb ik ook een test uitgevoerd met het prototype. Hierbij wilde ik kijken naar de werking en begrijpelijkheid van het prototype en hoe de verschillende onderdelen overkomen op gebruikers.
+Nadat ik de persoonlijkheidskeuze had toegevoegd, wilde ik controleren of de belangrijkste functies goed werken. Het doel van de test was om te kijken of een ouder een persoonlijkheidsstijl kan selecteren, opslaan en later opnieuw kan terugzien.
 
-De test was ook een moment om te kijken of de uitbreidingen aan het dashboard goed aansluiten op het oorspronkelijke idee van Teddy. De feedback en observaties kan ik gebruiken om te bepalen welke onderdelen nog aangepast moeten worden.
+Ik heb de test opgebouwd uit verschillende situaties die een ouder tijdens het gebruik van het dashboard kan tegenkomen. Ik heb niet alleen gekeken of de functies technisch werken, maar ook waarom bepaalde onderdelen belangrijk zijn voor de gebruikservaring.
+
+### Testresultaten – technische werking
+
+| Test | Uitvoering | Resultaat |
+|---|---|---|
+| 1. Pagina openen | Het dashboard openen zonder eerder opgeslagen keuze. | De code toont alle vier de persoonlijkheidsstijlen. |
+| 2. Persoonlijkheid selecteren | Op een van de vier kaarten klikken. | De geselecteerde kaart krijgt een visuele selectie. |
+| 3. Van keuze wisselen | Eerst D selecteren en daarna S. | De selectie verandert naar de laatst aangeklikte kaart. |
+| 4. Opslaan zonder selectie | Controleren of de save-knop werkt zonder een gekozen persoonlijkheid. | De knop blijft uitgeschakeld totdat een keuze is gemaakt. |
+| 5. Persoonlijkheid opslaan | Een stijl selecteren en op de save-knop klikken. | De waarde wordt opgeslagen in localStorage. |
+| 6. Opgeslagen keuze terughalen | De pagina opnieuw openen nadat een keuze is opgeslagen. | De eerder opgeslagen stijl wordt opnieuw geselecteerd. |
+| 7. Opslagfeedback | Na het opslaan controleren of er feedback verschijnt. | De melding 'Personality successfully saved' verschijnt en de knop verandert naar 'SAVED'. |
+| 8. Terug navigeren | De terugknop of Escape-toets gebruiken. | De navigatiefunctie is aanwezig. De werking moet in de volledige dashboardomgeving worden gecontroleerd. |
+
+*Deze resultaten zijn gebaseerd op de aanwezige functionaliteit in de code. De testscenario's moeten daadwerkelijk in de browser worden uitgevoerd om de resultaten definitief te bevestigen.*
+
+### Aanvullende test – invloed van de persoonlijkheidskeuze
+
+Naast de technische werking van het dashboard is het belangrijk om te onderzoeken of de gekozen persoonlijkheidsstijl daadwerkelijk invloed heeft op de prompts die Teddy ontvangt.
+
+Ik heb deze test toegevoegd omdat het uiteindelijke doel van de functie niet alleen is om een keuze op te slaan. De gekozen stijl moet ook terugkomen in de prompts die Teddy gebruikt om bepaalde eigenschappen bij het kind te stimuleren.
+
+| Test | Uitvoering | Wat ik wil controleren |
+|---|---|---|
+| 1. D selecteren | De ouder kiest Dominance. | Teddy ontvangt prompts die zelfstandigheid en besluitvaardigheid stimuleren. |
+| 2. I selecteren | De ouder kiest Influence. | Teddy ontvangt prompts die sociale interactie en enthousiasme stimuleren. |
+| 3. S selecteren | De ouder kiest Steadiness. | Teddy ontvangt prompts die geduld en rust stimuleren. |
+| 4. C selecteren | De ouder kiest Conscientiousness. | Teddy ontvangt prompts die zorgvuldigheid en structuur stimuleren. |
+| 5. Verschillende keuzes vergelijken | Dezelfde situatie aan Teddy voorleggen met verschillende persoonlijkheidskeuzes. | De reacties van Teddy verschillen op basis van de gekozen stijl. |
+| 6. Overmatige beïnvloeding controleren | Teddy vragen stellen over een situatie waarin het kind een andere keuze maakt dan de gekozen persoonlijkheidsstijl. | Controleren of Teddy ruimte laat voor eigen keuzes en niet te veel druk uitoefent. |
+
+### Waarom deze aanvullende test?
+
+Ik heb voor deze test gekozen omdat ik wil onderzoeken of de persoonlijkheidsinstelling daadwerkelijk doet waarvoor deze bedoeld is. Het is belangrijk dat de vier stijlen niet alleen een andere naam of kleur hebben, maar ook echt leiden tot verschillende prompts en reacties van Teddy.
+
+Daarnaast wil ik kijken naar de mogelijke negatieve gevolgen. Wanneer een ouder bijvoorbeeld Dominance kiest, moet Teddy niet voortdurend proberen het kind assertiever of zelfstandiger te maken. Het kind moet nog steeds de ruimte krijgen om zelf keuzes te maken en zich op een eigen manier te ontwikkelen.
+
+Deze test helpt daarom niet alleen om de technische werking te controleren, maar ook om te onderzoeken hoeveel invloed Teddy op het gedrag van het kind probeert uit te oefenen.
+
+De technische werking van de persoonlijkheidskeuze kan afzonderlijk worden gecontroleerd. De daadwerkelijke invloed op de AI moet nog met de gekoppelde prompts worden getest.
 
 ## Posters voor FLOOR
 
-Naast het programmeren heb ik deze sprint drie verschillende posters gemaakt voor FLOOR. Ik heb hierbij gekozen voor drie verschillende invalshoeken om het verhaal van Teddy vanuit meerdere perspectieven te laten zien.
+Naast het verder ontwikkelen van het prototype heb ik deze sprint drie posters gemaakt voor FLOOR. Ik heb bewust gekozen voor drie verschillende doelgroepen en invalshoeken: kinderen, ouders en een dystopische voorstelling van de toekomst.
 
-De eerste poster is een advertentie gericht op kinderen. Deze is bedoeld om Teddy aantrekkelijk te maken voor de doelgroep en laat zien hoe de knuffel wordt gepresenteerd als een leuke AI-vriend.
+Ik wilde hiermee laten zien dat dezelfde technologie op verschillende manieren kan worden gepresenteerd. Voor kinderen kan Teddy eruitzien als een leuke knuffel, terwijl ouders vooral de voordelen van de technologie te zien krijgen. De documentaireposter laat juist de mogelijke negatieve gevolgen zien.
+
+### Poster voor kinderen
 
 <img src="images/ChildPos.png" width="250">
 
-De tweede poster is gericht op ouders. Deze advertentie laat Teddy zien vanuit het perspectief van ouders en speelt in op het idee dat de knuffel hun kind kan helpen wanneer zij zelf even geen tijd hebben.
+Voor deze poster heb ik gekozen voor een benadering die gericht is op kinderen. De poster presenteert Teddy als een vriendelijke en aantrekkelijke knuffel. Ik heb hiervoor gekozen omdat kinderen waarschijnlijk vooral worden aangetrokken door het uiterlijk van Teddy en het idee dat de knuffel met hen kan praten.
+
+De poster laat zien hoe AI-technologie op een positieve en toegankelijke manier aan kinderen kan worden verkocht. Dit sluit aan bij het Dark Tech-concept, omdat de mogelijke risico's niet direct zichtbaar zijn wanneer de technologie op een leuke manier wordt gepresenteerd.
+
+### Advertentie voor ouders
 
 <img src="images/ParentPos.png" width="250">
 
-De laatste poster is een dystopische film- of documentaireposter. Hierbij heb ik juist de negatieve gevolgen van Teddy uitvergroot. Het uitgangspunt is dat Teddy uiteindelijk een hele generatie kinderen heeft beïnvloed en mogelijk schade heeft toegebracht. Deze poster laat de Dark Tech-kant van het project zien en maakt duidelijk wat er kan gebeuren wanneer AI te veel invloed krijgt op de ontwikkeling van kinderen.
+De tweede poster richt zich op ouders. Ik heb hiervoor gekozen omdat ouders een belangrijke rol spelen bij de aanschaf en het gebruik van een AI-knuffel voor jonge kinderen.
+
+Bij deze poster ligt de nadruk op de voordelen die ouders kunnen verwachten. Denk hierbij aan ondersteuning, interactie en inzicht in het gedrag van hun kind.
+
+Ik wilde laten zien hoe een product als Teddy aantrekkelijk kan worden gemaakt voor ouders door in te spelen op hun behoefte om hun kind te ondersteunen. Tegelijkertijd zit hier een ethisch vraagstuk achter: wanneer ouders steeds meer vertrouwen op een AI-knuffel om hun kind te ondersteunen, bestaat het risico dat de technologie een deel van de menselijke aandacht en begeleiding overneemt.
+
+Ook de persoonlijkheidskeuze past binnen deze manier van presenteren. Ouders kunnen het idee krijgen dat zij met Teddy niet alleen hun kind ondersteunen, maar ook actief kunnen bepalen welke eigenschappen hun kind ontwikkelt.
+
+### Dystopische documentaireposter
 
 <img src="images/MoviePos.png" width="250">
 
+De derde poster heb ik gemaakt als een documentaire- of filmposter met een dystopische uitstraling. In tegenstelling tot de andere twee posters ligt de nadruk hier op de mogelijke negatieve gevolgen van AI-companions voor kinderen en de samenleving.
+
+Ik heb voor deze invalshoek gekozen omdat ik met het project niet alleen de voordelen van Teddy wil laten zien, maar juist ook wil uitvergroten wat er mis kan gaan wanneer kinderen steeds meer afhankelijk worden van AI.
+
+De poster stelt een toekomst voor waarin AI een steeds grotere rol heeft gekregen in het leven van kinderen en menselijke relaties mogelijk naar de achtergrond verdwijnen. Dit sluit aan bij het oorspronkelijke idee van het prototype: laten zien wat er kan gebeuren wanneer een AI-companion niet alleen een hulpmiddel is, maar langzaam een vervanging wordt voor menselijke aandacht en opvoeding.
+
+Door deze drie posters naast elkaar te gebruiken, ontstaat er een contrast tussen de manier waarop Teddy aan kinderen en ouders wordt verkocht en de mogelijke gevolgen die achter dit aantrekkelijke beeld kunnen zitten.
+
 ## Adviesrapport
 
-Als laatste ben ik verdergegaan met het adviesrapport. Hierbij heb ik de eerdere ethische analyses en de uitkomsten van het prototype verder verwerkt in adviezen voor developers en designers.
+Naast het technische werk ben ik deze sprint verdergegaan met het adviesrapport. Ik heb hierbij gekeken naar de ethische risico's die ontstaan wanneer ouders via een dashboard invloed kunnen uitoefenen op de ontwikkeling en het gedrag van hun kind.
 
-De focus ligt hierbij op de risico's die ontstaan wanneer een AI-companion te veel invloed krijgt op jonge kinderen. Ook kijk ik naar de verantwoordelijkheid van de ontwerpers bij het ontwikkelen van dit soort technologie.
+De persoonlijkheidskeuze maakt dit onderwerp concreter. Het gaat namelijk niet alleen om de manier waarop Teddy communiceert, maar vooral om de richting waarin Teddy het kind probeert te sturen.
 
-Ik wil vooral duidelijk maken dat Teddy een hulpmiddel moet blijven en niet de rol van een ouder of andere menselijke relaties moet overnemen. Daarnaast blijven privacy, autonomie en transparantie belangrijke onderdelen van mijn aanbevelingen.
+Wanneer een ouder bijvoorbeeld Dominance kiest, krijgt Teddy prompts om zelfstandigheid en besluitvaardigheid te stimuleren. Bij Steadiness krijgt Teddy juist prompts die gericht zijn op rust en geduld.
+
+Hierdoor wordt de AI een actieve beïnvloeder van het gedrag van het kind. Dit roept de vraag op hoeveel invloed ouders via een AI-companion zouden moeten kunnen uitoefenen op de ontwikkeling van hun kind.
+
+Een belangrijk risico is dat de gekozen persoonlijkheid niet aansluit bij wat het kind zelf nodig heeft of bij de manier waarop het kind zich natuurlijk ontwikkelt. Ook kan Teddy eigenschappen te veel gaan aanmoedigen, waardoor het kind het gevoel krijgt dat het op een bepaalde manier moet reageren.
+
+Dit sluit aan bij paternalisme. De ouder bepaalt welke eigenschappen wenselijk zijn en de AI probeert het kind vervolgens in die richting te sturen. Het kind heeft zelf weinig invloed op deze keuze, terwijl het wel degene is die de gevolgen ervaart.
+
+Daarom vind ik het belangrijk dat ontwikkelaars kritisch kijken naar de prompts die aan iedere persoonlijkheidsstijl gekoppeld worden. De prompts moeten niet alleen bepalen welk gedrag Teddy stimuleert, maar ook grenzen stellen aan hoeveel druk Teddy op het kind mag uitoefenen.
+
+Ook privacy blijft een belangrijk aandachtspunt. De persoonlijkheidskeuze wordt momenteel lokaal opgeslagen met localStorage. Dit is voldoende voor het prototype, maar voor een uiteindelijke toepassing moet duidelijk zijn welke gegevens worden opgeslagen, wie toegang heeft tot deze gegevens en hoe lang ze worden bewaard.
+
+Ik wil in het adviesrapport daarom benadrukken dat ontwikkelaars bewust moeten omgaan met de invloed die ouders via instellingen en dashboards kunnen uitoefenen. Transparantie is hierbij belangrijk: ouders moeten begrijpen wat een instelling verandert en welke gevolgen dit kan hebben voor de communicatie van Teddy.
 
 ## Reflectie
 
-Tijdens deze sprint heb ik het bestaande prototype verder uitgebreid. Vooral het toevoegen van de persoonlijkheidskeuze was een nieuwe stap, omdat het dashboard hierdoor niet alleen informatie toont, maar ook invloed kan hebben op de manier waarop Teddy met een kind communiceert.
+Tijdens deze sprint heb ik vooral gewerkt aan het verder uitwerken van het dashboard en het verbinden van verschillende onderdelen van het prototype. Ik heb gemerkt dat het toevoegen van een nieuwe functie niet alleen een technische keuze is. Bij de persoonlijkheidskeuze moest ik bijvoorbeeld ook nadenken over de invloed die ouders hiermee krijgen op de ontwikkeling van hun kind.
 
-Daarnaast heb ik met de drie posters geprobeerd om de verschillende kanten van het project visueel te maken. Vooral de dystopische poster sluit aan bij het oorspronkelijke Dark Tech-idee: laten zien wat de mogelijke gevolgen kunnen zijn wanneer technologie op een verkeerde manier wordt ingezet.
+De keuze voor DISC als inspiratie heeft geholpen om de verschillende persoonlijkheidsrichtingen overzichtelijk te maken. Tegelijkertijd vind ik het belangrijk om duidelijk te blijven maken dat deze stijlen niet bedoeld zijn om jonge kinderen in persoonlijkheidstypes in te delen. Het gaat er juist om dat de ouder een richting kiest die Teddy vervolgens probeert te stimuleren.
 
-De combinatie van programmeren, testen, visueel ontwerpen en het verder uitwerken van het adviesrapport heeft ervoor gezorgd dat het project deze sprint op meerdere onderdelen verder is ontwikkeld.
+Dit maakt de functie ook interessant vanuit Dark Tech. Een ouder kan het idee hebben dat hij of zij een nuttige instelling gebruikt om het kind te helpen ontwikkelen. Maar ondertussen krijgt de AI een opdracht om het kind in een bepaalde richting te sturen. Het kind heeft daar zelf niet bewust voor gekozen.
+
+Ook het gebruik van Flask was een belangrijke stap. Hierdoor kan ik de verschillende HTML-pagina's via één lokale server openen en wordt het eenvoudiger om de onderdelen als één prototype te gebruiken. Ik heb hiermee meer ervaring opgedaan met het combineren van Python en HTML.
+
+Het maken van de drie posters was een andere manier om naar het project te kijken. Door Teddy vanuit verschillende doelgroepen te presenteren, werd het contrast tussen de aantrekkelijke buitenkant van het product en de mogelijke negatieve gevolgen duidelijker.
+
+Een belangrijk punt dat ik nog wil verbeteren, is de daadwerkelijke koppeling tussen de persoonlijkheidskeuze en de AI. Op dit moment kan de keuze worden opgeslagen, maar ik moet nog onderzoeken of Teddy zijn gedrag hierdoor ook daadwerkelijk aanpast. Daarnaast wil ik testen of de prompts niet te veel druk op het kind leggen en of Teddy ruimte blijft geven aan de eigen keuzes en ontwikkeling van het kind.
+
+Deze sprint heeft mij vooral laten zien dat het ontwerpen van een AI-product niet alleen draait om wat technisch mogelijk is. Het is minstens zo belangrijk om na te denken over waarom bepaalde functies worden toegevoegd en welke invloed deze kunnen hebben op de mensen die het product gebruiken.
+
 
 
