@@ -380,6 +380,15 @@ Ik wil daarom in het adviesrapport benadrukken dat ontwikkelaars goed moeten nad
 
 Ook moet voor ouders duidelijk zijn welke invloed hun gekozen personality heeft. Alleen aangeven dat de keuze de persoonlijkheid van het kind niet bepaalt, is niet voldoende wanneer Teddy wel bewust probeert bepaalde eigenschappen te stimuleren.
 
+## Kennistoets
+
+Tijdens deze sprint heb ik ook de kennistoets gemaakt. Voor deze toets heb ik een **8 gehaald**. Hiermee kon ik controleren of ik de theorie en begrippen uit het vak goed begreep.
+
+Een onderdeel dat hierbij terugkwam, was Research through Design. Hierbij leerde ik dat onderzoek niet alleen bedoeld is om een werkende oplossing of een beter product te maken, maar vooral om kennis te ontwikkelen waar anderen ook iets aan hebben.
+
+Ik ben tevreden met mijn resultaat. De toets hielp mij om de theorie uit het vak nog eens te herhalen en beter te begrijpen hoe onderzoek en het maken van prototypes met elkaar samenhangen.
+
+
 ## Wat heb ik geleerd?
 
 Tijdens deze sprint heb ik geleerd hoe ik een bestaande frontend kan combineren met een Python-server. Door Flask te gebruiken heb ik meer inzicht gekregen in hoe een webapplicatie opgebouwd kan worden en hoe verschillende pagina's via dezelfde server beschikbaar kunnen worden gemaakt.
