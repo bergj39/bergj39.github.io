@@ -110,3 +110,5 @@ Ik ben verantwoordelijk voor het ontwikkelen van mijn individuele onderdeel van 
 - Kritisch ontwerpen
 - Het verwerken van Dark Tech-thema's in een digitaal prototype
 
+[← Home](README.md) | [Sprint 1](sprint-1.md) | [Sprint 2](sprint-2.md) | [Sprint 3](sprint-3.md) | [Sprint 4](sprint-4.md)
+
