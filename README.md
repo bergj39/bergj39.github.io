@@ -425,31 +425,12 @@ Dit is bewust een onderdeel van het Dark Tech-prototype. Ik wil laten zien hoe e
 
 Voor de persoonlijkheidskeuze heb ik het DISC-model als inspiratie gebruikt. Ik heb hiervoor gekozen omdat het model vier verschillende gedragsstijlen onderscheidt. Hierdoor kon ik vier duidelijke persoonlijkheidsrichtingen maken waaruit ouders kunnen kiezen.
 
-Ik heb niet gekozen voor een uitgebreide persoonlijkheidstest of een lijst met losse eigenschappen. Een uitgebreide test zou het dashboard ingewikkelder maken en meer tijd kosten. Met DISC kan een ouder relatief eenvoudig een keuze maken uit vier herkenbare stijlen.
+Om een goede keuze te maken voor het persoonlijkheidsmodel heb ik eerst verschillende modellen met elkaar vergeleken. Ik heb gekeken naar DISC, MBTI en Big Five. Hierbij heb ik onderzocht welk model het beste aansluit bij het doel van Teddy, hoe begrijpelijk de modellen zijn voor ouders en hoe eenvoudig ik de eigenschappen kan vertalen naar prompts voor de AI.
 
-De keuze voor DISC past ook bij het doel van het prototype. Ik wil onderzoeken wat er gebeurt wanneer ouders een bepaalde persoonlijkheid voor hun kind kunnen kiezen en een AI-companion vervolgens actief probeert deze persoonlijkheid te stimuleren.
+Uit deze vergelijking kwam DISC als meest praktische keuze voor mijn prototype naar voren. De volledige vergelijking en de onderbouwing van deze keuze staan in mijn onderzoek hieronder.
 
-De vier stijlen zijn:
+[**Bekijk het vergelijkende onderzoek naar persoonlijkheidsmodellen →**](onderzoek-persoonlijkheidsmodellen.md)
 
-**D – Dominance**
-
-Deze stijl draait om zelfstandigheid, directheid en besluitvaardigheid. Wanneer een ouder deze stijl kiest, kan Teddy het kind bijvoorbeeld aanmoedigen om zelf beslissingen te nemen, initiatief te tonen en voor zichzelf op te komen.
-
-**I – Influence**
-
-Deze stijl draait om enthousiasme, sociale interactie en expressiviteit. Teddy kan het kind bijvoorbeeld aanmoedigen om contact te maken met anderen, gevoelens te uiten en enthousiast deel te nemen aan activiteiten.
-
-**S – Steadiness**
-
-Deze stijl draait om geduld, rust en ondersteuning. Teddy kan het kind bijvoorbeeld aanmoedigen om rustig te blijven, rekening te houden met anderen en geduldig met situaties om te gaan.
-
-**C – Conscientiousness**
-
-Deze stijl draait om zorgvuldigheid, structuur en nadenken. Teddy kan het kind bijvoorbeeld aanmoedigen om goed na te denken voordat het iets doet, situaties te analyseren en gestructureerd te werken.
-
-Het is belangrijk om te benoemen dat DISC hier als inspiratie wordt gebruikt en niet als een wetenschappelijke manier om de persoonlijkheid van jonge kinderen vast te stellen. De vier stijlen zijn bedoeld als richtingen voor de eigenschappen die Teddy probeert te stimuleren.
-
-Ik heb bewust voor deze opzet gekozen omdat hiermee zichtbaar wordt hoe een ouder via een relatief eenvoudige instelling invloed kan uitoefenen op de manier waarop een AI met een kind omgaat. De keuze lijkt op het eerste gezicht onschuldig, maar Teddy krijgt hierdoor de opdracht om bepaalde eigenschappen bij het kind te stimuleren.
 
 ### Waarom deze vormgeving?
 
