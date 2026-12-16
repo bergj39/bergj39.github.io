@@ -86,18 +86,19 @@ Deze tekst legt uit dat de ouder een persoonlijkheidsrichting kiest die Teddy mo
 
 De functionaliteit gaat dus verder dan alleen het aanpassen van de communicatiestijl. De bedoeling is dat Teddy prompts ontvangt die het kind in de richting van de gekozen eigenschappen proberen te sturen.
 
-Ik heb ook een disclaimer toegevoegd:
 
-```html
-<p>
-    This selection influences how Teddy communicates.
-    It does not determine or define your child's personality.
-</p>
-```
+### De disclaimer en ouderlijke toestemming
 
-Deze disclaimer maakt duidelijk dat de gekozen optie niet bepaalt wie het kind daadwerkelijk is. Toch zit hier een interessante tegenstelling in het ontwerp. Hoewel de keuze de persoonlijkheid van het kind niet letterlijk vastlegt, probeert Teddy wel bewust bepaalde eigenschappen aan te moedigen.
+Bij het ontwikkelen van de personality-keuzepagina heb ik ook een disclaimer toegevoegd. Deze verschijnt voordat de ouder de gekozen voorkeur opslaat. De tekst luidt:
 
-Dit is precies het soort ethische spanning dat ik met het prototype wil onderzoeken.
+> By pressing “Agree & save”, you agree that Teddy will use this preference to shape how it communicates with and encourages your child. You can change this setting at any time.
+
+Ik heb voor deze formulering gekozen omdat de ouder hiermee expliciet akkoord gaat met het gebruik van de gekozen persoonlijkheidsvoorkeur. Het gaat dus niet alleen om de manier waarop Teddy communiceert, maar ook om de manier waarop Teddy het kind probeert aan te moedigen en bepaalde eigenschappen stimuleert.
+
+Daarnaast heb ik toegevoegd dat de ouder deze instelling op ieder moment kan aanpassen. Hierdoor blijft de keuze niet permanent vaststaan en kan de ouder de voorkeur later wijzigen.
+
+Deze disclaimer maakt ook een belangrijk ethisch vraagstuk binnen mijn project duidelijker. De ouder bepaalt namelijk welke eigenschappen Teddy bij het kind moet stimuleren, terwijl het kind zelf niet bewust voor deze beïnvloeding kiest. Dit raakt aan autonomie en paternalisme: in hoeverre mag een ouder via een AI-companion invloed uitoefenen op de ontwikkeling en het gedrag van een kind?
+
 
 ### De personality-keuze opslaan
 
