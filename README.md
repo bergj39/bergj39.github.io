@@ -388,10 +388,7 @@ Als ik terugkijk op Sprint 3, heb ik een stap gezet van alleen de interactie met
 
 # Sprint 4
 
-## Het oorspronkelijke idee
-
-Het oorspronkelijke idee van Teddy was om een AI-knuffel te ontwikkelen die kinderen tussen de 3 en 7 jaar gezelschap kan houden. De knuffel moet kunnen reageren op wat een kind zegt en hierdoor een soort AI-companion worden. Het project onderzoekt niet alleen de positieve mogelijkheden van zo'n product, maar juist ook de risico's die ontstaan wanneer kinderen steeds meer emotionele steun bij een AI zoeken.
-
+## Waar heb ik aan gewerkt
 Tijdens deze sprint heb ik verder gewerkt aan het ouderdashboard. Ik wilde hier een nieuwe functionaliteit aan toevoegen waarmee ouders een persoonlijkheidsrichting voor hun kind kunnen kiezen. Teddy krijgt op basis van deze keuze verschillende prompts die erop gericht zijn om bepaalde eigenschappen bij het kind aan te moedigen.
 
 Het idee hierachter is dat de ouder niet alleen kan zien hoe het kind met Teddy omgaat, maar ook invloed kan uitoefenen op de manier waarop Teddy met het kind communiceert en welk gedrag Teddy probeert te stimuleren.
