@@ -395,4 +395,5 @@ Dit heeft mij geholpen om de technische ontwikkeling beter te koppelen aan de et
 Tot slot zou ik meer aandacht besteden aan het testen met gebruikers. Vooral de vraag of ouders begrijpen dat ze met deze functie invloed kunnen uitoefenen op de ontwikkeling van hun kind, vind ik interessant.
 
 
+[← Home](README.md) | [Sprint 1](sprint-1.md) | [Sprint 2](sprint-2.md) | [Sprint 3](sprint-3.md) | [Sprint 4](sprint-4.md)
 
